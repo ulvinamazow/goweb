@@ -28,7 +28,7 @@ type UserCreateRequests struct {
 	LastName  string `json:"lastName" validate:"required"`
 	Email     string `json:"email" validate:"required"`
 	Password  string `json:"password" validate:"required,min=8,max=16"`
-	Age       int32  `json:"age" validate:"required"`
+	Age       int32  `json:"age" validate:"required,acceptAge"`
 }
 
 type CustomValidationError struct {
@@ -59,6 +59,10 @@ func Validate(data interface{}) []CustomValidationError {
 func main() {
 	// middleware
 	app := fiber.New()
+
+	validate.RegisterValidation("acceptAge", func(fl validator.FieldLevel) bool {
+		return fl.Field().Int() >= 18
+	})
 
 	/*
 		validationErrorDesctiptionMap := make[string]string{
